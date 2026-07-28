@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Файлы и расчёты</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <span class="brand">📥 Каталог файлов</span>
+    <a href="/">Скачивание</a>
+    <a href="/files" class="active">Файлы и расчёты</a>
+  </nav>
+
+  <div class="container">
+    <h1>Скачанные файлы</h1>
+    <p class="subtitle">Список файлов с временем скачивания, сортировкой, пагинацией и расчётами.</p>
+
+    <div class="card">
+      <div class="row spread">
+        <div class="row">
+          <label for="cid">X-Candidate-Id</label>
+          <input type="text" id="cid" style="width: 220px" />
+          <button id="applyCid">Обновить</button>
+        </div>
+        <div class="row">
+          <label for="sort">Сортировка</label>
+          <select id="sort">
+            <option value="desc">Сначала новые</option>
+            <option value="asc">Сначала старые</option>
+          </select>
+          <label for="pageSize">На странице</label>
+          <select id="pageSize">
+            <option>10</option>
+            <option selected>20</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row sel-toolbar">
+        <button id="selPage">Выбрать всё на странице</button>
+        <button id="selAll">Выбрать вообще все</button>
+        <button id="clearSel">Снять выделение</button>
+        <span class="count-pill" id="selCount">Выбрано: 0</span>
+        <span style="flex: 1"></span>
+        <button class="primary" id="calcBtn">Произвести расчёты</button>
+      </div>
+
+      <div class="scroll-x">
+        <table id="filesTable">
+          <thead>
+            <tr>
+              <th style="width: 34px"><input type="checkbox" id="headCheck" /></th>
+              <th style="width: 40px">#</th>
+              <th class="mono">Имя файла</th>
+              <th style="width: 190px">Время скачивания (НСК)</th>
+            </tr>
+          </thead>
+          <tbody id="filesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="row spread" style="margin-top: 14px">
+        <span class="muted" id="totalInfo">—</span>
+        <div class="pager">
+          <button id="firstPage">«</button>
+          <button id="prevPage">‹</button>
+          <span class="info" id="pageInfo">0 / 0</span>
+          <button id="nextPage">›</button>
+          <button id="lastPage">»</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="resultsCard">
+      <div class="row spread">
+        <h2 style="margin: 0">Результаты расчётов</h2>
+        <span class="count-pill" id="resScope"></span>
+      </div>
+
+      <h2>Общая статистика — сколько раз встретилась каждая цифра</h2>
+      <div class="digit-grid" id="overallGrid"></div>
+      <p class="hint" id="overallTotal"></p>
+
+      <h2>Статистика по файлам</h2>
+      <div class="scroll-x">
+        <table id="perFileTable">
+          <thead id="perFileHead"></thead>
+          <tbody id="perFileBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/files.js"></script>
+</body>
+</html>

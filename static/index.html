@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скачивание данных</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <span class="brand">📥 Каталог файлов</span>
+    <a href="/" class="active">Скачивание</a>
+    <a href="/files">Файлы и расчёты</a>
+  </nav>
+
+  <div class="container">
+    <h1>Скачивание данных</h1>
+    <p class="subtitle">
+      Сервис скачивает весь каталог через API партиями и останавливается,
+      когда ручка имён вернёт пустой ответ.
+    </p>
+
+    <div class="card">
+      <div class="row spread">
+        <div class="row">
+          <label for="cid">X-Candidate-Id</label>
+          <input type="text" id="cid" placeholder="напр. candidate-demo" style="width: 220px" />
+          <span class="hint" id="cidHint"></span>
+        </div>
+        <button class="primary big" id="startBtn">Скачать данные</button>
+      </div>
+      <p class="hint">
+        Идентификатор задаёт «личный» прогресс скачивания. Оставьте значение
+        по умолчанию или впишите своё, чтобы начать каталог заново.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="row spread">
+        <h2 style="margin: 0">Прогресс</h2>
+        <span class="badge idle" id="statusBadge">ожидание</span>
+      </div>
+
+      <div class="metrics" style="margin-top: 16px">
+        <div class="metric">
+          <div class="k">Старт процесса (НСК)</div>
+          <div class="v" id="mStart" style="font-size: 16px">—</div>
+        </div>
+        <div class="metric">
+          <div class="k">Партий обработано</div>
+          <div class="v" id="mBatches">0</div>
+        </div>
+        <div class="metric">
+          <div class="k">Скачано за запуск</div>
+          <div class="v" id="mDownloaded">0</div>
+        </div>
+        <div class="metric">
+          <div class="k">Всего в хранилище</div>
+          <div class="v" id="mStored">0</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px">
+        <div class="row spread">
+          <span class="muted" id="batchLabel">Текущая партия</span>
+          <span class="muted" id="batchCounter">0 из 0</span>
+        </div>
+        <div class="progress"><span id="batchBar"></span></div>
+      </div>
+
+      <p class="message" id="message">Нажмите «Скачать данные», чтобы запустить процесс.</p>
+      <p class="hint hidden" id="finished"></p>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/download.js"></script>
+</body>
+</html>
